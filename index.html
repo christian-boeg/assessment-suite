@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assessment Suite · Demo</title>
+    <link rel="stylesheet" href="hub.css">
+</head>
+<body>
+    <div class="hub-container">
+        <header class="hub-header">
+            <div class="hub-header-top">
+                <div class="brand-tag">Demo-Suite · v0.6</div>
+                <button id="btn-info" class="info-btn" title="Was ist das? Anleitung anzeigen">ℹ Anleitung</button>
+            </div>
+            <h1 class="hub-title">Assessment <span class="title-accent">Suite</span></h1>
+            <p class="hub-subtitle">
+                Browserbasierte Trainings- und Assessment-Module für Personalentwicklung,
+                Einarbeitung und Bewerbervorauswahl. Deckt mit fünf Modulen die wichtigsten
+                Kernkompetenzen der Top-10-Ausbildungsberufe ab.
+            </p>
+        </header>
+
+        <main class="hub-modules">
+            <a href="kommissionierung/index.html" class="hub-card">
+                <div class="hub-card-label">Modul 01</div>
+                <h2 class="hub-card-title">Kommissionier­trainer</h2>
+                <p class="hub-card-desc">
+                    Paletten-Kommissionierung nach Packzettel. Misst Genauigkeit, Pickzeit,
+                    Wegzeit, Totzeit und Durchsatz in Kartons pro Stunde.
+                </p>
+                <ul class="hub-card-meta">
+                    <li>5 Runden Assessment</li>
+                    <li>Übungsmodus 1–5 Min</li>
+                    <li>Lagerlogistik</li>
+                </ul>
+                <div class="hub-card-cta">Modul starten →</div>
+            </a>
+
+            <a href="postkorb/index.html" class="hub-card">
+                <div class="hub-card-label">Modul 02</div>
+                <h2 class="hub-card-title">Postkorb­übung</h2>
+                <p class="hub-card-desc">
+                    Klassisches In-Tray-Assessment. Bearbeitung von 14 Vorgängen unter
+                    Zeitdruck. Misst Priorisierung, Entscheidungsqualität und Delegation.
+                </p>
+                <ul class="hub-card-meta">
+                    <li>20 oder 45 Minuten</li>
+                    <li>Führungskraft oder Sachbearbeitung</li>
+                    <li>Kaufmännische Berufe</li>
+                </ul>
+                <div class="hub-card-cta">Modul starten →</div>
+            </a>
+
+            <a href="fehlerdiagnose/index.html" class="hub-card">
+                <div class="hub-card-label">Modul 03</div>
+                <h2 class="hub-card-title">Fehler­diagnose</h2>
+                <p class="hub-card-desc">
+                    Systematische Fehlersuche an einer Heizungsanlage. Misst Lösungserfolg,
+                    Kostenbewusstsein, methodisches Vorgehen und Zeiteinsatz.
+                </p>
+                <ul class="hub-card-meta">
+                    <li>5 Defekt-Szenarien</li>
+                    <li>20 Diagnose-Werkzeuge</li>
+                    <li>SHK, Kfz, Elektrik, IT</li>
+                </ul>
+                <div class="hub-card-cta">Modul starten →</div>
+            </a>
+
+            <a href="kundengespraech/index.html" class="hub-card">
+                <div class="hub-card-label">Modul 04</div>
+                <h2 class="hub-card-title">Kunden­gespräch</h2>
+                <p class="hub-card-desc">
+                    Multi-Choice-Dialog mit Stimmungsbarometer. Misst Endstimmung, Antwort­qualität,
+                    Konsistenz und Effizienz der Gesprächs­führung.
+                </p>
+                <ul class="hub-card-meta">
+                    <li>5 Szenarien</li>
+                    <li>Reklamation, Beratung, Verkauf</li>
+                    <li>Einzelhandel, Medizinische Praxen</li>
+                </ul>
+                <div class="hub-card-cta">Modul starten →</div>
+            </a>
+
+            <a href="belegpruefung/index.html" class="hub-card">
+                <div class="hub-card-label">Modul 05</div>
+                <h2 class="hub-card-title">Beleg­prüfung</h2>
+                <p class="hub-card-desc">
+                    Eingangsbelege sichten, Fehler markieren, korrekt einordnen. Misst
+                    Genauigkeit, Erkennung fehlerhafter Belege und Vollständigkeit.
+                </p>
+                <ul class="hub-card-meta">
+                    <li>10, 15 oder 20 Belege</li>
+                    <li>Mit Mahnungen und Fake-Rechnungen</li>
+                    <li>Industrie- &amp; Bürokaufleute</li>
+                </ul>
+                <div class="hub-card-cta">Modul starten →</div>
+            </a>
+
+            <div class="hub-card hub-card--placeholder">
+                <div class="hub-card-label">Demnächst</div>
+                <h2 class="hub-card-title hub-card-title--muted">Weitere Module</h2>
+                <p class="hub-card-desc">
+                    Geplant: Konzentrationstest, technisches Verständnis, Datenerfassung
+                    und weitere branchen­spezifische Übungen nach Bedarf.
+                </p>
+                <ul class="hub-card-meta">
+                    <li>In Vorbereitung</li>
+                </ul>
+            </div>
+        </main>
+
+        <footer class="hub-footer">
+            <span>Demo-Daten · Keine echten Bewerber-, Kunden- oder Firmendaten</span>
+        </footer>
+    </div>
+
+    <!-- ==================== INFO-MODAL ==================== -->
+    <div id="info-modal" class="info-overlay">
+        <div class="info-card-modal">
+            <div class="info-modal-header">
+                <h2>Willkommen in der Assessment Suite</h2>
+                <button id="info-close" class="info-close" title="Schließen">×</button>
+            </div>
+            <div class="info-modal-body">
+                <section class="info-section">
+                    <h3>Was ist das hier?</h3>
+                    <p>
+                        Eine Sammlung von fünf browserbasierten Übungen, mit denen sich praktische
+                        Kompetenzen testen und trainieren lassen. Jedes Modul prüft eine andere
+                        Fähigkeit und ist einem oder mehreren Ausbildungsberufen zugeordnet. Die
+                        Module lassen sich einzeln über die Kacheln starten.
+                    </p>
+                </section>
+
+                <section class="info-section">
+                    <h3>Für wen ist das gedacht?</h3>
+                    <p>
+                        Für Personalverantwortliche, Ausbilder und Bewerber. Die Module können zur
+                        Bewerbervorauswahl, zur Standortbestimmung in der Einarbeitung oder einfach
+                        zum Üben verwendet werden. Die meisten Module bieten einen
+                        <strong>Übungsmodus</strong> (mit Live-Rückmeldung) und einen
+                        <strong>Assessment-Modus</strong> (ohne Hilfestellung, mit Bewertung am Ende).
+                    </p>
+                </section>
+
+                <section class="info-section">
+                    <h3>Die fünf Module im Überblick</h3>
+                    <table class="info-table">
+                        <thead><tr><th>Modul</th><th>Was wird geprüft?</th><th>Passende Berufe</th></tr></thead>
+                        <tbody>
+                            <tr><td><strong>Kommissionier­trainer</strong></td><td>Genauigkeit, Tempo, effiziente Wegplanung beim Picken</td><td>Lagerlogistik</td></tr>
+                            <tr><td><strong>Postkorb­übung</strong></td><td>Priorisierung, Entscheidung unter Zeitdruck, Delegation</td><td>Büro-, Einzelhandels-, Industriekaufleute</td></tr>
+                            <tr><td><strong>Fehler­diagnose</strong></td><td>Systematische Fehlersuche, kostenbewusstes Vorgehen</td><td>Kfz, Elektronik, IT, Anlagenmechanik (SHK)</td></tr>
+                            <tr><td><strong>Kunden­gespräch</strong></td><td>Kundenkommunikation, Deeskalation, Beratung, Verkauf</td><td>Verkauf, Einzelhandel, med. Fachangestellte</td></tr>
+                            <tr><td><strong>Beleg­prüfung</strong></td><td>Genauigkeit, Erkennung fehlerhafter/dubioser Belege</td><td>Industrie- und Bürokaufleute</td></tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <section class="info-section">
+                    <h3>Grundprinzip der Bewertung</h3>
+                    <p>
+                        Alle Module sind so kalibriert, dass <strong>zielloses Klicken nicht zu guten
+                        Ergebnissen führt</strong>. Wer rät oder wahllos vorgeht, landet zuverlässig im
+                        unteren Bereich. Gute Ergebnisse erfordern echtes Verständnis. Jedes Modul
+                        erklärt vor dem Start transparent, was Punkte gibt und was Abzug bedeutet.
+                    </p>
+                </section>
+
+                <section class="info-section info-section--note">
+                    <p>
+                        <strong>Datenschutz:</strong> Alle Inhalte sind frei erfunden. Es werden keine
+                        echten Personen-, Kunden- oder Firmendaten verwendet oder gespeichert. Es gibt
+                        keine Anmeldung; alles läuft lokal im Browser.
+                    </p>
+                </section>
+            </div>
+            <div class="info-modal-footer">
+                <button id="info-start" class="btn btn--primary">Verstanden, los geht's</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            var modal = document.getElementById('info-modal');
+            var STORAGE_KEY = 'assessment-suite-hub-seen';
+            function openModal() { modal.classList.add('is-open'); }
+            function closeModal() { modal.classList.remove('is-open'); }
+            // Beim ersten Besuch automatisch zeigen (in-memory, da localStorage in manchen Umgebungen blockiert)
+            // Wir zeigen es immer beim Laden — der Nutzer kann es wegklicken.
+            // Auto-Öffnen nur einmal pro Browser-Session
+            try {
+                if (!sessionStorage.getItem('asm-info-hub')) {
+                    openModal();
+                    sessionStorage.setItem('asm-info-hub', '1');
+                }
+            } catch (e) {
+                openModal(); // Fallback wenn sessionStorage blockiert
+            }
+            document.getElementById('btn-info').addEventListener('click', openModal);
+            document.getElementById('info-close').addEventListener('click', closeModal);
+            document.getElementById('info-start').addEventListener('click', closeModal);
+            modal.addEventListener('click', function(e) { if (e.target === modal) closeModal(); });
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeModal(); });
+        })();
+    </script>
+</body>
+</html>

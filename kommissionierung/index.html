@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kommissioniertrainer Demo · Lagerlogistik Prototyp</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- =================== STARTBILDSCHIRM =================== -->
+    <section id="screen-start" class="screen screen--active">
+        <div class="start-container">
+            <a href="../index.html" class="back-link" style="display:inline-block;font-family:'IBM Plex Mono','Courier New',monospace;font-size:12px;color:#8a8a85;text-decoration:none;margin-bottom:24px;">← Zur Übersicht</a>
+
+            <header class="start-header">
+                <div class="start-header-top">
+                    <div class="brand-tag">Modul 01 · v0.2</div>
+                    <button id="btn-info" class="info-btn" title="Anleitung anzeigen">ℹ Anleitung &amp; Bewertung</button>
+                </div>
+                <h1 class="start-title">Kommissionier<span class="title-accent">trainer</span></h1>
+                <p class="start-subtitle">
+                    Browserbasierter Trainings- und Assessment-Prototyp für Lagerlogistik,
+                    Einarbeitung und Bewerbervorauswahl.
+                </p>
+            </header>
+
+            <div class="start-grid">
+                <div class="start-card">
+                    <div class="card-label">01 · Aufgabe</div>
+                    <p>Kommissioniere eine Zielpalette nach Packzettel. 20 Lagerpaletten, 5 Runden, fiktive Demo-Daten.</p>
+                </div>
+                <div class="start-card">
+                    <div class="card-label">02 · Steuerung</div>
+                    <p>Pfeiltasten oder Buttons zum Bewegen. Klick auf Palette öffnet das Aktionsmenü.</p>
+                </div>
+                <div class="start-card">
+                    <div class="card-label">03 · Bewertung</div>
+                    <p>Zeit, korrekte Artikel, Mengenfehler, Überladung. Auswertung nach jeder Runde und am Ende.</p>
+                </div>
+            </div>
+
+            <div class="start-controls">
+                <div class="control-group">
+                    <label for="practice-duration" class="control-label">Übungszeit</label>
+                    <select id="practice-duration" class="control-select">
+                        <option value="1">1 Minute</option>
+                        <option value="2">2 Minuten</option>
+                        <option value="3" selected>3 Minuten</option>
+                        <option value="4">4 Minuten</option>
+                        <option value="5">5 Minuten</option>
+                    </select>
+                </div>
+
+                <div class="button-group">
+                    <button id="btn-start-practice" class="btn btn--primary">
+                        Übungsmodus starten
+                    </button>
+                    <button id="btn-start-assessment" class="btn btn--secondary">
+                        Direkt zum Assessment
+                    </button>
+                </div>
+            </div>
+
+            <footer class="start-footer">
+                <span>Demo-Daten · Keine echten Bewerber-, Kunden- oder Firmendaten</span>
+            </footer>
+        </div>
+    </section>
+
+    <!-- =================== HAUPTSPIELANSICHT =================== -->
+    <section id="screen-game" class="screen">
+        <header class="game-header">
+            <div class="header-left">
+                <span class="header-brand">Kommissioniertrainer</span>
+                <span id="mode-badge" class="mode-badge mode-badge--practice">Übung</span>
+            </div>
+            <div class="header-center">
+                <div class="header-stat">
+                    <span class="stat-label">Runde</span>
+                    <span id="round-indicator" class="stat-value">– / –</span>
+                </div>
+                <div class="header-stat">
+                    <span class="stat-label">Zeit</span>
+                    <span id="timer-display" class="stat-value timer">00:00</span>
+                </div>
+                <div class="header-stat">
+                    <span class="stat-label">Fehler</span>
+                    <span id="error-counter" class="stat-value">0</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <button id="btn-finish-round" class="btn btn--accent">Runde abschließen</button>
+            </div>
+        </header>
+
+        <main class="game-main">
+            <!-- LINKE SPALTE: PACKZETTEL -->
+            <aside class="panel panel--orderlist">
+                <div class="panel-header">
+                    <span class="panel-title">Packzettel</span>
+                    <span id="order-id" class="panel-meta">–</span>
+                </div>
+                <div class="order-target">
+                    <span class="order-target-label">Zielmenge</span>
+                    <span id="order-target" class="order-target-value">– Kartons</span>
+                </div>
+                <table class="order-table">
+                    <thead>
+                        <tr>
+                            <th>Art.-Nr.</th>
+                            <th>Soll</th>
+                            <th>Ist</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="order-table-body">
+                        <!-- generiert von ui.js -->
+                    </tbody>
+                </table>
+            </aside>
+
+            <!-- MITTE: LAGERGANG -->
+            <section class="panel panel--warehouse">
+                <div class="panel-header">
+                    <span class="panel-title">Lagergang</span>
+                    <span class="panel-meta">
+                        Position <span id="position-indicator">1–3</span> von 21 · Block <span id="block-indicator">1 / 7</span>
+                    </span>
+                </div>
+
+                <div class="warehouse-viewport">
+                    <button id="btn-move-left" class="nav-btn nav-btn--left" aria-label="Zurück">‹</button>
+                    <div id="pallet-row" class="pallet-row">
+                        <!-- 3 Palettenkarten, generiert von ui.js -->
+                    </div>
+                    <button id="btn-move-right" class="nav-btn nav-btn--right" aria-label="Weiter">›</button>
+                </div>
+
+                <div class="warehouse-minimap" id="warehouse-minimap">
+                    <!-- 20 Indikatoren, generiert von ui.js -->
+                </div>
+
+                <p class="warehouse-hint">
+                    Pfeil ← / → zum Bewegen · Klick auf Palette zum Aktionsmenü
+                </p>
+            </section>
+
+            <!-- RECHTS: ZIELPALETTE -->
+            <aside class="panel panel--target">
+                <div class="panel-header">
+                    <span class="panel-title">Zielpalette</span>
+                </div>
+                <div id="target-svg" class="target-svg-container">
+                    <!-- SVG der Zielpalette, generiert von ui.js -->
+                </div>
+                <div class="target-progress">
+                    <div class="target-progress-bar">
+                        <div id="target-progress-fill" class="target-progress-fill"></div>
+                    </div>
+                    <div class="target-progress-text">
+                        <span id="target-current">0</span>
+                        <span class="target-progress-divider">/</span>
+                        <span id="target-goal">–</span>
+                        <span class="target-progress-unit">Kartons</span>
+                    </div>
+                </div>
+                <ul id="target-content" class="target-content">
+                    <li class="target-empty">Noch leer</li>
+                </ul>
+                <div id="target-warnings" class="target-warnings">
+                    <!-- Warnungen werden hier dynamisch eingefügt -->
+                </div>
+            </aside>
+        </main>
+    </section>
+
+    <!-- =================== AKTIONS-MODAL =================== -->
+    <div id="action-modal" class="modal" aria-hidden="true">
+        <div class="modal-backdrop" data-modal-close></div>
+        <div class="modal-dialog" role="dialog" aria-labelledby="modal-title">
+            <div class="modal-header">
+                <span class="modal-tag" id="modal-position">Position –</span>
+                <button class="modal-close" data-modal-close aria-label="Schließen">×</button>
+            </div>
+            <div class="modal-body">
+                <h2 id="modal-title" class="modal-article">–</h2>
+                <p id="modal-article-name" class="modal-article-name">–</p>
+
+                <div class="modal-info-grid">
+                    <div class="modal-info">
+                        <span class="modal-info-label">Auf Lagerpalette</span>
+                        <span id="modal-warehouse-count" class="modal-info-value">–</span>
+                    </div>
+                    <div class="modal-info">
+                        <span class="modal-info-label">Soll laut Packzettel</span>
+                        <span id="modal-required-count" class="modal-info-value">–</span>
+                    </div>
+                    <div class="modal-info">
+                        <span class="modal-info-label">Bereits auf Zielpalette</span>
+                        <span id="modal-onTarget-count" class="modal-info-value">–</span>
+                    </div>
+                </div>
+
+                <div class="modal-quantity">
+                    <span class="modal-info-label">Menge</span>
+                    <div class="quantity-control">
+                        <button id="qty-decrease" class="qty-btn" aria-label="Verringern">−</button>
+                        <input id="qty-input" type="number" class="qty-input" value="1" min="1">
+                        <button id="qty-increase" class="qty-btn" aria-label="Erhöhen">+</button>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button id="action-take" class="btn btn--primary">Kartons nehmen</button>
+                    <button id="action-return" class="btn btn--secondary">Zurücklegen</button>
+                    <button id="action-swap" class="btn btn--secondary">Palette tauschen</button>
+                    <button id="action-cancel" class="btn btn--ghost" data-modal-close>Abbrechen</button>
+                </div>
+
+                <p id="modal-message" class="modal-message"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- =================== RUNDEN-AUSWERTUNG =================== -->
+    <section id="screen-round-result" class="screen">
+        <div class="result-container">
+            <div class="result-header">
+                <span class="brand-tag">Auswertung</span>
+                <h2 id="round-result-title">Runde abgeschlossen</h2>
+            </div>
+
+            <div id="round-result-stats" class="result-stats">
+                <!-- generiert von ui.js -->
+            </div>
+
+            <div class="result-accuracy">
+                <span id="round-result-accuracy-label" class="result-accuracy-label">Gesamtscore</span>
+                <span id="round-result-accuracy" class="result-accuracy-value">–</span>
+            </div>
+
+            <button id="btn-next-round" class="btn btn--primary btn--large">
+                Weiter zur nächsten Runde
+            </button>
+        </div>
+    </section>
+
+    <!-- =================== GESAMTAUSWERTUNG =================== -->
+    <section id="screen-final" class="screen">
+        <div class="result-container">
+            <div class="result-header">
+                <span class="brand-tag">Assessment abgeschlossen</span>
+                <h2>Gesamtauswertung</h2>
+            </div>
+
+            <div id="final-stats" class="result-stats">
+                <!-- generiert von ui.js -->
+            </div>
+
+            <div class="result-accuracy">
+                <span id="final-accuracy-label" class="result-accuracy-label">Gesamtscore</span>
+                <span id="final-accuracy" class="result-accuracy-value">–</span>
+            </div>
+
+            <div id="final-verdict" class="final-verdict">
+                <span class="final-verdict-label">Einschätzung</span>
+                <p id="final-verdict-text">–</p>
+            </div>
+
+            <button id="btn-restart" class="btn btn--primary btn--large">
+                Neues Assessment starten
+            </button>
+        </div>
+    </section>
+
+    <!-- =================== ÜBUNG-ZU-ASSESSMENT-ÜBERGANG =================== -->
+    <section id="screen-transition" class="screen">
+        <div class="result-container">
+            <div class="result-header">
+                <span class="brand-tag">Übungsmodus beendet</span>
+                <h2>Das Assessment beginnt jetzt</h2>
+            </div>
+            <p class="transition-text">
+                Der Spielstand wurde zurückgesetzt. Es folgen 5 Runden mit zufällig
+                ausgewählten Packzetteln. Zeit, Fehler und Genauigkeit zählen ab jetzt.
+            </p>
+            <button id="btn-start-assessment-from-practice" class="btn btn--primary btn--large">
+                Assessment starten
+            </button>
+        </div>
+    </section>
+
+    <!-- Scripts in Lade-Reihenfolge -->
+    <script src="src/data.js"></script>
+    <script src="src/timing.js"></script>
+    <script src="src/gameState.js"></script>
+    <script src="src/warehouse.js"></script>
+    <script src="src/orders.js"></script>
+    <script src="src/scoring.js"></script>
+    <script src="src/ui.js"></script>
+    <script src="src/app.js"></script>
+    <!-- ==================== INFO-MODAL ==================== -->
+    <div id="info-modal" class="info-overlay">
+        <div class="info-card-modal">
+            <div class="info-modal-header">
+                <h2>Kommissioniertrainer · Anleitung</h2>
+                <button id="info-close" class="info-close" title="Schließen">×</button>
+            </div>
+            <div class="info-modal-body">
+                <section class="info-section">
+                    <h3>Dein Ziel</h3>
+                    <p>Stelle die Ware nach Packzettel zusammen — vollständig, fehlerfrei und zügig.
+                    Du arbeitest dich durch einen Lagergang mit 21 Stellplätzen und entnimmst die
+                    geforderten Kartons von den richtigen Paletten.</p>
+                </section>
+                <section class="info-section">
+                    <h3>So gehst du vor</h3>
+                    <ol class="info-list">
+                        <li>Links siehst du den Packzettel: welche Artikel in welcher Menge gebraucht werden.</li>
+                        <li>Navigiere mit den Pfeiltasten durch die Lagerblöcke (je 3 Paletten sichtbar).</li>
+                        <li>Klicke eine Palette an und entnimm die passende Menge Kartons.</li>
+                        <li>Position 1 ist die Leerpaletten-Station — dort gibt es keine Artikel.</li>
+                        <li>Wenn der Auftrag komplett ist, schließt du die Runde ab.</li>
+                    </ol>
+                </section>
+                <section class="info-section">
+                    <h3>So wird bewertet</h3>
+                    <table class="info-table">
+                        <thead><tr><th>Kriterium</th><th>Gewicht</th><th>Was zählt</th></tr></thead>
+                        <tbody>
+                            <tr><td><strong>Genauigkeit</strong></td><td>60%</td><td>Richtige Artikel, richtige Mengen, keine falschen Entnahmen.</td></tr>
+                            <tr><td><strong>Effizienz</strong></td><td>40%</td><td>Wie nah deine Zeit am optimalen Weg liegt (kurze Wege, wenig Totzeit).</td></tr>
+                        </tbody>
+                    </table>
+                    <p style="margin-top:12px;">Zusätzlich werden Industriestandard-Kennzahlen angezeigt:
+                    Pickzeit, Wegzeit, Totzeit und der Durchsatz in <strong>Kartons pro Stunde</strong>
+                    (ab 350 Profi, ab 250 solide, ab 150 Einarbeitung).</p>
+                </section>
+                <section class="info-section info-section--note">
+                    <p><strong>Punktabzug gibt es für:</strong> falsche Artikel, falsche Mengen,
+                    unnötige Wege und langes Zögern (Totzeit). <br>
+                    <strong>Zielbereich:</strong> Wer präzise und zielgerichtet arbeitet, erreicht
+                    80–100%. Wahlloses Hin- und Herlaufen oder Mengenfehler drücken den Score deutlich.</p>
+                </section>
+                <section class="info-section">
+                    <h3>Übungs- vs. Assessment-Modus</h3>
+                    <p><strong>Übungsmodus:</strong> 1–5 Minuten frei üben, um sich mit der Steuerung
+                    vertraut zu machen.<br>
+                    <strong>Assessment:</strong> 5 Runden mit unterschiedlichen Aufträgen, am Ende die
+                    Gesamtauswertung.</p>
+                </section>
+            </div>
+            <div class="info-modal-footer">
+                <button id="info-start" class="btn btn--primary">Verstanden</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            var modal = document.getElementById('info-modal');
+            function openModal() { modal.classList.add('is-open'); }
+            function closeModal() { modal.classList.remove('is-open'); }
+            // Auto-Öffnen nur einmal pro Browser-Session
+            try {
+                if (!sessionStorage.getItem('asm-info-kommissionierung')) {
+                    openModal();
+                    sessionStorage.setItem('asm-info-kommissionierung', '1');
+                }
+            } catch (e) {
+                openModal(); // Fallback wenn sessionStorage blockiert
+            }
+            document.getElementById('btn-info').addEventListener('click', openModal);
+            document.getElementById('info-close').addEventListener('click', closeModal);
+            document.getElementById('info-start').addEventListener('click', closeModal);
+            modal.addEventListener('click', function(e) { if (e.target === modal) closeModal(); });
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeModal(); });
+        })();
+    </script>
+</body>
+</html>

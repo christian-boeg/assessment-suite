@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fehlerdiagnose-Trainer · Assessment Suite</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- =================== START =================== -->
+    <section id="screen-start" class="screen screen--active">
+        <div class="start-container">
+            <a href="../index.html" class="back-link">← Zur Übersicht</a>
+
+            <header class="start-header">
+                <div class="start-header-top">
+                    <div class="brand-tag">Modul 03 · v0.2</div>
+                    <button id="btn-info" class="info-btn" title="Anleitung anzeigen">ℹ Anleitung &amp; Bewertung</button>
+                </div>
+                <h1 class="start-title">Fehler<span class="title-accent">diagnose</span></h1>
+                <p class="start-subtitle">
+                    Systematische Fehlersuche an einer Heizungsanlage (Gas-Brennwertkessel).
+                    Bewertet werden Lösungserfolg, methodisches Vorgehen, Kostenbewusstsein
+                    und Zeiteinsatz.
+                </p>
+            </header>
+
+            <div class="start-info">
+                <div class="info-card">
+                    <div class="info-card-label">Setting</div>
+                    <p>Kundenanruf, Symptome am Gerät. Du hast einen Werkzeugkasten mit 20 Diagnose- und Reparaturschritten. Jeder Schritt kostet Zeit und teilweise Material.</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-card-label">Ablauf</div>
+                    <p>Übungsmodus mit einem festen Defekt und Live-Hilfe zum Vertrautmachen. Assessment mit 3 zufälligen Defekten ohne Hilfe. Am Ende gibst du eine verbindliche Diagnose ab.</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-card-label">Bewertung</div>
+                    <p>Lösungserfolg (50%), Diagnostische Tiefe (20%), Material-Kosten (20%), Zeit (10%). Wer ohne Diagnose teure Teile tauscht oder falsch diagnostiziert, verliert massiv.</p>
+                </div>
+            </div>
+
+            <div class="start-controls">
+                <button id="btn-start-practice" class="btn btn--primary btn--large">
+                    Übungsdefekt starten
+                </button>
+                <button id="btn-start-assessment" class="btn btn--secondary btn--large">
+                    Direkt zum Assessment
+                </button>
+            </div>
+
+            <footer class="start-footer">
+                <span>Demo-Daten · Keine echten Bewerber-, Kunden- oder Firmendaten</span>
+            </footer>
+        </div>
+    </section>
+
+    <!-- =================== GAME =================== -->
+    <section id="screen-game" class="screen">
+        <header class="game-header">
+            <div class="header-left">
+                <span class="header-brand">Fehlerdiagnose</span>
+                <span id="fd-mode-badge" class="mode-badge mode-badge--practice">Übung</span>
+                <button id="btn-cancel-fd" class="header-btn-secondary">Abbrechen</button>
+            </div>
+            <div class="header-center">
+                <div class="header-stat">
+                    <span class="stat-label">Runde</span>
+                    <span id="fd-round" class="stat-value">–</span>
+                </div>
+                <div class="header-stat">
+                    <span class="stat-label">Werkstattzeit</span>
+                    <span id="fd-time" class="stat-value">00:00</span>
+                </div>
+                <div class="header-stat">
+                    <span class="stat-label">Material</span>
+                    <span id="fd-cost" class="stat-value">0 €</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <button id="btn-give-up" class="btn btn--ghost">Aufgeben</button>
+            </div>
+        </header>
+
+        <main class="game-main">
+            <!-- LINKS: BRIEFING -->
+            <aside class="panel panel--briefing">
+                <div class="panel-header">
+                    <span class="panel-title">Auftrag</span>
+                    <span id="fd-defect-id" class="panel-meta">–</span>
+                </div>
+                <div class="briefing-content">
+                    <h2 id="fd-defect-title" class="briefing-title">–</h2>
+
+                    <div class="briefing-block">
+                        <div class="briefing-label">Kunde sagt</div>
+                        <p id="fd-customer-report" class="briefing-quote">–</p>
+                    </div>
+
+                    <div class="briefing-block">
+                        <div class="briefing-label">Vor Ort sichtbar</div>
+                        <p id="fd-visible-symptoms" class="briefing-text">–</p>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- MITTE: WERKZEUGKASTEN + ERGEBNIS -->
+            <section class="panel panel--toolbox">
+                <div class="panel-header">
+                    <span class="panel-title">Werkzeugkasten</span>
+                </div>
+                <div id="fd-toolbox" class="toolbox-content">
+                    <!-- generiert -->
+                </div>
+                <div id="fd-result-pane" class="result-pane">
+                    <div class="result-placeholder">Wähle einen Diagnose-Schritt aus dem Werkzeugkasten.</div>
+                </div>
+            </section>
+
+            <!-- RECHTS: LOGBUCH -->
+            <aside class="panel panel--logbook">
+                <div class="panel-header">
+                    <span class="panel-title">Logbuch</span>
+                </div>
+                <div id="fd-logbook" class="logbook-content">
+                    <div class="logbook-empty">Noch keine Schritte ausgeführt.</div>
+                </div>
+            </aside>
+        </main>
+    </section>
+
+    <!-- =================== RUNDEN-ERGEBNIS =================== -->
+    <section id="screen-round-result" class="screen">
+        <div class="result-container">
+            <div class="result-header">
+                <span class="brand-tag">Auswertung</span>
+                <h2 id="fd-round-result-title">Runde abgeschlossen</h2>
+            </div>
+
+            <div id="fd-round-status" class="round-status">–</div>
+
+            <div class="result-overall">
+                <span class="result-overall-label">Gesamtscore</span>
+                <span id="fd-round-overall" class="result-overall-value">–</span>
+            </div>
+
+            <div id="fd-round-stats" class="result-stats">
+                <!-- generiert -->
+            </div>
+
+            <div id="fd-bewerter-detail" class="bewerter-detail">
+                <!-- generiert -->
+            </div>
+
+            <button id="btn-next-round" class="btn btn--primary btn--large">
+                Weiter
+            </button>
+        </div>
+    </section>
+
+    <!-- =================== FINAL =================== -->
+    <section id="screen-final" class="screen">
+        <div class="result-container">
+            <a href="../index.html" class="back-link">← Zur Übersicht</a>
+            <div class="result-header">
+                <span class="brand-tag">Assessment abgeschlossen</span>
+                <h2>Gesamtauswertung</h2>
+            </div>
+
+            <div class="result-overall">
+                <span class="result-overall-label">Ø Gesamtscore</span>
+                <span id="fd-final-overall" class="result-overall-value">–</span>
+            </div>
+
+            <div id="fd-final-stats" class="result-stats">
+                <!-- generiert -->
+            </div>
+
+            <div class="final-verdict">
+                <span class="final-verdict-label">Einschätzung</span>
+                <p id="fd-final-verdict">–</p>
+            </div>
+
+            <button id="btn-restart" class="btn btn--primary btn--large">
+                Neues Assessment
+            </button>
+        </div>
+    </section>
+
+    <script src="src/data.js"></script>
+    <script src="src/state.js"></script>
+    <script src="src/scoring.js"></script>
+    <script src="src/ui.js"></script>
+    <script src="src/app.js"></script>
+    <!-- ==================== INFO-MODAL ==================== -->
+    <div id="info-modal" class="info-overlay">
+        <div class="info-card-modal">
+            <div class="info-modal-header">
+                <h2>Fehlerdiagnose · Anleitung</h2>
+                <button id="info-close" class="info-close" title="Schließen">×</button>
+            </div>
+            <div class="info-modal-body">
+                <section class="info-section">
+                    <h3>Dein Ziel</h3>
+                    <p>Finde heraus, was an der Heizungsanlage defekt ist, und behebe den Fehler — mit
+                    möglichst wenig Aufwand. Ein Kunde schildert ein Problem, du siehst die Symptome
+                    vor Ort. Deine Aufgabe: gezielt diagnostizieren statt blind Teile tauschen.</p>
+                </section>
+                <section class="info-section">
+                    <h3>So gehst du vor</h3>
+                    <ol class="info-list">
+                        <li>Lies das Kunden-Anliegen und die sichtbaren Symptome (linke Spalte).</li>
+                        <li>Wähle Schritte aus dem Werkzeugkasten: erst günstige Sichtprüfungen und Messwerte, dann gezielte Eingriffe.</li>
+                        <li>Jeder Schritt liefert ein Ergebnis und kostet Zeit (und teils Material).</li>
+                        <li>Wenn du sicher bist, klicke <strong>„Diagnose stellen"</strong> und wähle die Maßnahme, die den Defekt behebt.</li>
+                    </ol>
+                </section>
+                <section class="info-section info-section--warning">
+                    <h3>Wichtig: nur ein Versuch</h3>
+                    <p>Die Diagnose-Entscheidung am Ende kann <strong>nicht zurückgenommen</strong> werden.
+                    Eine falsche Diagnose bedeutet: Defekt gilt als nicht gelöst.</p>
+                </section>
+                <section class="info-section">
+                    <h3>So wird bewertet</h3>
+                    <table class="info-table">
+                        <thead><tr><th>Kriterium</th><th>Gewicht</th><th>Was zählt</th></tr></thead>
+                        <tbody>
+                            <tr><td><strong>Lösungserfolg</strong></td><td>50%</td><td>Wurde die korrekte Diagnose gestellt? Alles oder nichts.</td></tr>
+                            <tr><td><strong>Diagnostische Tiefe</strong></td><td>20%</td><td>Anteil sinnvoller Schritte. Viele unnütze Klicks senken den Wert.</td></tr>
+                            <tr><td><strong>Material-Kosten</strong></td><td>20%</td><td>Wenig Materialeinsatz = hohe Punktzahl. Teures Tauschen kostet Punkte.</td></tr>
+                            <tr><td><strong>Zeit</strong></td><td>10%</td><td>Effiziente Diagnose ohne unnötige Umwege.</td></tr>
+                        </tbody>
+                    </table>
+                </section>
+                <section class="info-section info-section--note">
+                    <p><strong>Punktabzug gibt es für:</strong> falsche Diagnose (Score max. 15%),
+                    teures Tauschen ohne vorherige Diagnose, viele sinnlose Klicks, lange Werkstattzeit.
+                    <br><strong>Zielbereich:</strong> Wer gezielt vorgeht und richtig diagnostiziert,
+                    erreicht 85–100%. Zielloses Klicken landet zuverlässig unter 15%.</p>
+                </section>
+                <section class="info-section">
+                    <h3>Übungs- vs. Assessment-Modus</h3>
+                    <p><strong>Übungsmodus:</strong> Du bekommst nach jedem Schritt eine Rückmeldung,
+                    ob er hilfreich war. Gut zum Lernen.<br>
+                    <strong>Assessment-Modus:</strong> Keine Hinweise während der Bearbeitung. Erst am
+                    Ende gibt es die vollständige Auswertung. So zählt echtes Können.</p>
+                </section>
+            </div>
+            <div class="info-modal-footer">
+                <button id="info-start" class="btn btn--primary">Verstanden</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            var modal = document.getElementById('info-modal');
+            function openModal() { modal.classList.add('is-open'); }
+            function closeModal() { modal.classList.remove('is-open'); }
+            // Auto-Öffnen nur einmal pro Browser-Session
+            try {
+                if (!sessionStorage.getItem('asm-info-fehlerdiagnose')) {
+                    openModal();
+                    sessionStorage.setItem('asm-info-fehlerdiagnose', '1');
+                }
+            } catch (e) {
+                openModal(); // Fallback wenn sessionStorage blockiert
+            }
+            document.getElementById('btn-info').addEventListener('click', openModal);
+            document.getElementById('info-close').addEventListener('click', closeModal);
+            document.getElementById('info-start').addEventListener('click', closeModal);
+            modal.addEventListener('click', function(e) { if (e.target === modal) closeModal(); });
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeModal(); });
+        })();
+    </script>
+</body>
+</html>

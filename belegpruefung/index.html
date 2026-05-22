@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belegprüfung · Assessment Suite</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- =================== START =================== -->
+    <section id="screen-start" class="screen screen--active">
+        <div class="start-container">
+            <a href="../index.html" class="back-link">← Zur Übersicht</a>
+            <header class="start-header">
+                <div class="start-header-top">
+                    <div class="brand-tag">Modul 05 · v0.1</div>
+                    <button id="btn-info" class="info-btn" title="Anleitung anzeigen">ℹ Anleitung &amp; Bewertung</button>
+                </div>
+                <h1 class="start-title">Beleg<span class="title-accent">prüfung</span></h1>
+                <p class="start-subtitle">
+                    Eingangsbelege (Rechnungen, Quittungen, Mahnungen, Lieferscheine) sichten,
+                    Unstimmigkeiten markieren und passende Aktion wählen. Bewertet werden
+                    Genauigkeit, Erkennung fehlerhafter Belege und Vollständigkeit.
+                </p>
+            </header>
+
+            <div class="start-info">
+                <div class="info-card">
+                    <div class="info-card-label">Setting</div>
+                    <p>Eingangspost einer Firma. Im Stapel liegen korrekte Rechnungen, Werbung, Mahnungen und einige fehlerhafte oder gefälschte Belege. Du musst entscheiden.</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-card-label">Aktionen</div>
+                    <p>Zahlen · Klären · Ablehnen · Ablegen · Wegwerfen. Plus: Felder im Beleg anklicken, um Auffälligkeiten zu markieren (falsche MwSt, fehlende USt-ID, dubiose Absender etc.).</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-card-label">Bewertung</div>
+                    <p>Aktions-Treffer (50%), Fehler-Markierung (30%), Vollständigkeit (20%). Wer alles wahllos durchwinkt oder fehlerhafte Belege übersieht, verliert.</p>
+                </div>
+            </div>
+
+            <div class="start-controls">
+                <div class="control-group">
+                    <label for="bp-difficulty" class="control-label">Schwierigkeit</label>
+                    <select id="bp-difficulty" class="control-select">
+                        <option value="leicht">10 Belege · 15 Min (Leicht)</option>
+                        <option value="mittel" selected>15 Belege · 20 Min (Mittel)</option>
+                        <option value="schwer">20 Belege · 25 Min (Schwer)</option>
+                    </select>
+                </div>
+                <button id="btn-start-bp" class="btn btn--primary btn--large">
+                    Belegprüfung starten
+                </button>
+            </div>
+
+            <footer class="start-footer">
+                <span>Demo-Daten · Keine echten Bewerber-, Kunden- oder Firmendaten</span>
+            </footer>
+        </div>
+    </section>
+
+    <!-- =================== GAME =================== -->
+    <section id="screen-game" class="screen">
+        <header class="game-header">
+            <div class="header-left">
+                <span class="header-brand">Belegprüfung</span>
+                <button id="btn-cancel-bp" class="header-btn-secondary">Abbrechen</button>
+            </div>
+            <div class="header-center">
+                <div class="header-stat">
+                    <span class="stat-label">Verbleibend</span>
+                    <span id="bp-timer" class="stat-value timer">00:00</span>
+                </div>
+                <div class="header-stat">
+                    <span class="stat-label">Bearbeitet</span>
+                    <span class="stat-value"><span id="bp-decided-count">0</span> / <span id="bp-total">–</span></span>
+                </div>
+            </div>
+            <div class="header-right">
+                <button id="btn-finish-bp" class="btn btn--accent">Abgeben</button>
+            </div>
+        </header>
+
+        <main class="game-main">
+            <aside class="panel panel--sidebar">
+                <div class="panel-header">
+                    <span class="panel-title">Stapel</span>
+                </div>
+                <div id="bp-sidebar" class="sidebar-list"></div>
+            </aside>
+
+            <section class="panel panel--main">
+                <div id="bp-beleg" class="beleg-container">
+                    <div class="beleg-placeholder">Kein Beleg ausgewählt.</div>
+                </div>
+            </section>
+        </main>
+    </section>
+
+    <!-- =================== RESULT =================== -->
+    <section id="screen-result" class="screen">
+        <div class="result-container">
+            <a href="../index.html" class="back-link">← Zur Übersicht</a>
+            <div class="result-header">
+                <span class="brand-tag">Belegprüfung-Auswertung</span>
+                <h2>Ergebnis</h2>
+            </div>
+
+            <div class="result-main">
+                <div class="result-overall">
+                    <span class="result-overall-label">Gesamtscore</span>
+                    <span id="bp-result-overall" class="result-overall-value">–</span>
+                </div>
+                <div class="result-verdict">
+                    <span class="result-verdict-label">Einschätzung</span>
+                    <p id="bp-result-verdict">–</p>
+                </div>
+            </div>
+
+            <h3 class="result-subtitle">Bewertung im Detail</h3>
+            <div id="bp-result-scores" class="result-scores"></div>
+
+            <h3 class="result-subtitle">Statistik</h3>
+            <div id="bp-result-stats" class="result-stats"></div>
+
+            <div class="result-actions">
+                <button id="btn-restart-bp" class="btn btn--primary btn--large">Neue Übung</button>
+                <a href="../index.html" class="btn btn--ghost btn--large">Zur Übersicht</a>
+            </div>
+        </div>
+    </section>
+
+    <script src="src/data.js"></script>
+    <script src="src/state.js"></script>
+    <script src="src/scoring.js"></script>
+    <script src="src/ui.js"></script>
+    <script src="src/app.js"></script>
+    <!-- ==================== INFO-MODAL ==================== -->
+    <div id="info-modal" class="info-overlay">
+        <div class="info-card-modal">
+            <div class="info-modal-header">
+                <h2>Belegprüfung · Anleitung</h2>
+                <button id="info-close" class="info-close" title="Schließen">×</button>
+            </div>
+            <div class="info-modal-body">
+                <section class="info-section">
+                    <h3>Dein Ziel</h3>
+                    <p>Prüfe die Eingangspost einer Firma: Rechnungen, Quittungen, Mahnungen,
+                    Lieferscheine und Werbung. Ordne jeden Beleg richtig ein und erkenne die
+                    fehlerhaften oder dubiosen darunter — vom Rechenfehler bis zur Fake-Rechnung.</p>
+                </section>
+                <section class="info-section">
+                    <h3>So gehst du vor</h3>
+                    <ol class="info-list">
+                        <li>Wähle einen Beleg aus dem Stapel (links) und lies ihn genau.</li>
+                        <li><strong>Klicke auffällige Felder im Beleg an</strong>, um sie als fehlerhaft zu markieren (z.&nbsp;B. falsche MwSt, fehlende USt-ID, dubioser Absender).</li>
+                        <li>Wähle die passende Aktion: Zahlen, Klären, Ablehnen, Ablegen oder Wegwerfen.</li>
+                        <li>Arbeite den Stapel durch, bevor die Zeit abläuft.</li>
+                    </ol>
+                </section>
+                <section class="info-section">
+                    <h3>Welche Aktion wann?</h3>
+                    <table class="info-table">
+                        <thead><tr><th>Aktion</th><th>Wann</th></tr></thead>
+                        <tbody>
+                            <tr><td><strong>Zahlen</strong></td><td>Beleg ist korrekt und berechtigt</td></tr>
+                            <tr><td><strong>Klären</strong></td><td>Beleg hat Unstimmigkeiten (Rechenfehler, fehlende Angaben)</td></tr>
+                            <tr><td><strong>Ablehnen</strong></td><td>Beleg ist gefälscht oder unberechtigt (Fake-Rechnung, überhöhte Gebühren)</td></tr>
+                            <tr><td><strong>Ablegen</strong></td><td>Beleg ist nur zu dokumentieren (z.&nbsp;B. Lieferschein)</td></tr>
+                            <tr><td><strong>Wegwerfen</strong></td><td>Beleg ist Werbung / irrelevant</td></tr>
+                        </tbody>
+                    </table>
+                </section>
+                <section class="info-section">
+                    <h3>So wird bewertet</h3>
+                    <table class="info-table">
+                        <thead><tr><th>Kriterium</th><th>Gewicht</th><th>Was zählt</th></tr></thead>
+                        <tbody>
+                            <tr><td><strong>Aktions-Treffer</strong></td><td>50%</td><td>Wurde pro Beleg die richtige Aktion gewählt?</td></tr>
+                            <tr><td><strong>Fehler-Markierung</strong></td><td>30%</td><td>Wurden die auffälligen Felder korrekt erkannt?</td></tr>
+                            <tr><td><strong>Vollständigkeit</strong></td><td>20%</td><td>Wie viele Belege wurden bearbeitet?</td></tr>
+                        </tbody>
+                    </table>
+                </section>
+                <section class="info-section info-section--note">
+                    <p><strong>Punktabzug gibt es für:</strong> falsche Aktionen (z.&nbsp;B. eine
+                    Fake-Rechnung bezahlen), übersehene Fehler und das Markieren von Feldern, die
+                    eigentlich korrekt sind.<br>
+                    <strong>Zielbereich:</strong> Wer sorgfältig prüft, erreicht 85–100%. Wer alles
+                    wahllos durchwinkt, landet deutlich darunter.</p>
+                </section>
+                <section class="info-section">
+                    <h3>Schwierigkeitsgrade</h3>
+                    <p>10 Belege (15 Min), 15 Belege (20 Min) oder 20 Belege (25 Min). Je mehr Belege,
+                    desto mehr versteckte Fehler.</p>
+                </section>
+            </div>
+            <div class="info-modal-footer">
+                <button id="info-start" class="btn btn--primary">Verstanden</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            var modal = document.getElementById('info-modal');
+            function openModal() { modal.classList.add('is-open'); }
+            function closeModal() { modal.classList.remove('is-open'); }
+            // Auto-Öffnen nur einmal pro Browser-Session
+            try {
+                if (!sessionStorage.getItem('asm-info-belegpruefung')) {
+                    openModal();
+                    sessionStorage.setItem('asm-info-belegpruefung', '1');
+                }
+            } catch (e) {
+                openModal(); // Fallback wenn sessionStorage blockiert
+            }
+            document.getElementById('btn-info').addEventListener('click', openModal);
+            document.getElementById('info-close').addEventListener('click', closeModal);
+            document.getElementById('info-start').addEventListener('click', closeModal);
+            modal.addEventListener('click', function(e) { if (e.target === modal) closeModal(); });
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeModal(); });
+        })();
+    </script>
+</body>
+</html>

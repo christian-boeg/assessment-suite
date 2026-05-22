@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kundengespräch-Simulator · Assessment Suite</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- =================== START =================== -->
+    <section id="screen-start" class="screen screen--active">
+        <div class="start-container">
+            <a href="../index.html" class="back-link">← Zur Übersicht</a>
+            <header class="start-header">
+                <div class="start-header-top">
+                    <div class="brand-tag">Modul 04 · v0.1</div>
+                    <button id="btn-info" class="info-btn" title="Anleitung anzeigen">ℹ Anleitung &amp; Bewertung</button>
+                </div>
+                <h1 class="start-title">Kunden<span class="title-accent">gespräch</span></h1>
+                <p class="start-subtitle">
+                    Multi-Choice-Dialog-Simulation für den Einzelhandel. Bewertet werden
+                    Endstimmung des Kunden, Antwortqualität, Konsistenz und Effizienz
+                    der Gesprächsführung.
+                </p>
+            </header>
+
+            <div class="start-info">
+                <div class="info-card">
+                    <div class="info-card-label">Setting</div>
+                    <p>Du bist Verkäuferin oder Verkäufer im Einzelhandel. Ein Kunde kommt mit einem Anliegen — Reklamation, Beratung, Beschwerde, Verkauf oder Rabattforderung.</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-card-label">Ablauf</div>
+                    <p>Übungsmodus mit einem festen Szenario zum Vertrautmachen. Assessment mit 3 zufälligen Szenarien. Pro Schritt 2–4 Antwortoptionen, das Stimmungsbarometer zeigt live, wie der Kunde reagiert.</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-card-label">Bewertung</div>
+                    <p>Endstimmung (40%), Antwortqualität (35%), Konsistenz (15%), Effizienz (10%). Wer den Kunden verärgert, verliert Punkte. Wer ineffizient redet, auch.</p>
+                </div>
+            </div>
+
+            <div class="start-controls">
+                <button id="btn-start-practice" class="btn btn--primary btn--large">
+                    Übungsgespräch starten
+                </button>
+                <button id="btn-start-assessment" class="btn btn--secondary btn--large">
+                    Direkt zum Assessment
+                </button>
+            </div>
+
+            <footer class="start-footer">
+                <span>Demo-Daten · Keine echten Bewerber-, Kunden- oder Firmendaten</span>
+            </footer>
+        </div>
+    </section>
+
+    <!-- =================== GAME =================== -->
+    <section id="screen-game" class="screen">
+        <header class="game-header">
+            <div class="header-left">
+                <span class="header-brand">Kundengespräch</span>
+                <span id="kg-mode-badge" class="mode-badge mode-badge--practice">Übung</span>
+                <button id="btn-cancel-kg" class="header-btn-secondary">Abbrechen</button>
+            </div>
+            <div class="header-center">
+                <div class="header-stat">
+                    <span class="stat-label">Runde</span>
+                    <span id="kg-round" class="stat-value">–</span>
+                </div>
+                <div class="header-stat header-stat--customer">
+                    <span class="stat-label">Im Gespräch mit</span>
+                    <span id="kg-customer-name" class="stat-value stat-value--text">–</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="mood-bar-wrap">
+                    <div class="mood-bar-label">
+                        <span class="mood-text">Stimmung: <span id="mood-label">neutral</span></span>
+                        <span id="mood-value" class="mood-value">50</span>
+                    </div>
+                    <div class="mood-bar">
+                        <div id="mood-fill" class="mood-fill is-mid" style="width:50%"></div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="game-main">
+            <!-- LINKS: KONTEXT -->
+            <aside class="panel panel--context">
+                <div class="panel-header">
+                    <span class="panel-title">Situation</span>
+                    <span id="kg-scenario-id" class="panel-meta">–</span>
+                </div>
+                <div class="context-content">
+                    <h2 id="kg-scenario-title" class="context-title">–</h2>
+                    <p id="kg-context-text" class="context-text">–</p>
+                </div>
+            </aside>
+
+            <!-- MITTE: DIALOG -->
+            <section class="panel panel--dialog">
+                <div class="panel-header">
+                    <span class="panel-title">Gespräch</span>
+                </div>
+                <div id="kg-dialog" class="dialog-content">
+                    <!-- generiert -->
+                </div>
+            </section>
+
+            <!-- RECHTS: HISTORIE -->
+            <aside class="panel panel--history">
+                <div class="panel-header">
+                    <span class="panel-title">Verlauf</span>
+                </div>
+                <div id="kg-history" class="history-content">
+                    <div class="history-empty">Noch keine Antworten gegeben.</div>
+                </div>
+            </aside>
+        </main>
+    </section>
+
+    <!-- =================== RUNDEN-ERGEBNIS =================== -->
+    <section id="screen-round-result" class="screen">
+        <div class="result-container">
+            <div class="result-header">
+                <span class="brand-tag">Auswertung</span>
+                <h2 id="kg-round-result-title">Gespräch beendet</h2>
+            </div>
+
+            <div class="result-overall">
+                <span class="result-overall-label">Gesamtscore</span>
+                <span id="kg-round-overall" class="result-overall-value">–</span>
+            </div>
+
+            <div class="final-speech-block">
+                <span class="final-speech-label">Letztes Statement des Kunden</span>
+                <p id="kg-final-speech" class="final-speech-text">–</p>
+            </div>
+
+            <div id="kg-round-stats" class="result-stats">
+                <!-- generiert -->
+            </div>
+
+            <button id="btn-next-round" class="btn btn--primary btn--large">
+                Weiter
+            </button>
+        </div>
+    </section>
+
+    <!-- =================== FINAL =================== -->
+    <section id="screen-final" class="screen">
+        <div class="result-container">
+            <a href="../index.html" class="back-link">← Zur Übersicht</a>
+            <div class="result-header">
+                <span class="brand-tag">Assessment abgeschlossen</span>
+                <h2>Gesamtauswertung</h2>
+            </div>
+
+            <div class="result-overall">
+                <span class="result-overall-label">Ø Gesamtscore</span>
+                <span id="kg-final-overall" class="result-overall-value">–</span>
+            </div>
+
+            <div id="kg-final-stats" class="result-stats">
+                <!-- generiert -->
+            </div>
+
+            <div class="final-verdict">
+                <span class="final-verdict-label">Einschätzung</span>
+                <p id="kg-final-verdict">–</p>
+            </div>
+
+            <button id="btn-restart" class="btn btn--primary btn--large">
+                Neues Assessment
+            </button>
+        </div>
+    </section>
+
+    <script src="src/data.js"></script>
+    <script src="src/state.js"></script>
+    <script src="src/scoring.js"></script>
+    <script src="src/ui.js"></script>
+    <script src="src/app.js"></script>
+    <!-- ==================== INFO-MODAL ==================== -->
+    <div id="info-modal" class="info-overlay">
+        <div class="info-card-modal">
+            <div class="info-modal-header">
+                <h2>Kundengespräch · Anleitung</h2>
+                <button id="info-close" class="info-close" title="Schließen">×</button>
+            </div>
+            <div class="info-modal-body">
+                <section class="info-section">
+                    <h3>Dein Ziel</h3>
+                    <p>Führe ein Kundengespräch im Einzelhandel so, dass der Kunde zufrieden ist und
+                    das Anliegen gelöst wird. Ob Reklamation, Beratung, Beschwerde oder Verkauf —
+                    deine Antworten entscheiden, wie das Gespräch verläuft.</p>
+                </section>
+                <section class="info-section">
+                    <h3>So gehst du vor</h3>
+                    <ol class="info-list">
+                        <li>Der Kunde sagt etwas (mittlere Spalte). Lies aufmerksam.</li>
+                        <li>Wähle aus 2–4 Antwortmöglichkeiten die, die du für richtig hältst.</li>
+                        <li>Das <strong>Stimmungsbarometer</strong> oben rechts zeigt sofort, wie der Kunde reagiert.</li>
+                        <li>Das Gespräch entwickelt sich je nach deinen Antworten — bis es zu einem Abschluss kommt.</li>
+                    </ol>
+                </section>
+                <section class="info-section">
+                    <h3>So wird bewertet</h3>
+                    <table class="info-table">
+                        <thead><tr><th>Kriterium</th><th>Gewicht</th><th>Was zählt</th></tr></thead>
+                        <tbody>
+                            <tr><td><strong>Endstimmung</strong></td><td>40%</td><td>Wie zufrieden ist der Kunde am Ende des Gesprächs?</td></tr>
+                            <tr><td><strong>Antwortqualität</strong></td><td>35%</td><td>Wie gut waren deine einzelnen Antworten (empathisch, lösungsorientiert)?</td></tr>
+                            <tr><td><strong>Konsistenz</strong></td><td>15%</td><td>Hast du Stimmungsabstürze vermieden?</td></tr>
+                            <tr><td><strong>Effizienz</strong></td><td>10%</td><td>Zielführend statt langes Hin und Her.</td></tr>
+                        </tbody>
+                    </table>
+                </section>
+                <section class="info-section info-section--note">
+                    <p><strong>Punktabzug gibt es für:</strong> Antworten, die den Kunden verärgern,
+                    Eskalationen, die du nicht entschärfst, und unnötig viele Gesprächsrunden.<br>
+                    <strong>Zielbereich:</strong> Wer souverän und kundenorientiert kommuniziert,
+                    erreicht 85–100%. Wer wahllos antwortet, verärgert den Kunden und landet im
+                    unteren Bereich.</p>
+                </section>
+                <section class="info-section">
+                    <h3>Übungs- vs. Assessment-Modus</h3>
+                    <p><strong>Übungsmodus:</strong> ein festes Szenario zum Kennenlernen.<br>
+                    <strong>Assessment:</strong> 3 zufällige Szenarien hintereinander, am Ende die
+                    Gesamtauswertung.</p>
+                </section>
+            </div>
+            <div class="info-modal-footer">
+                <button id="info-start" class="btn btn--primary">Verstanden</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            var modal = document.getElementById('info-modal');
+            function openModal() { modal.classList.add('is-open'); }
+            function closeModal() { modal.classList.remove('is-open'); }
+            // Auto-Öffnen nur einmal pro Browser-Session
+            try {
+                if (!sessionStorage.getItem('asm-info-kundengespraech')) {
+                    openModal();
+                    sessionStorage.setItem('asm-info-kundengespraech', '1');
+                }
+            } catch (e) {
+                openModal(); // Fallback wenn sessionStorage blockiert
+            }
+            document.getElementById('btn-info').addEventListener('click', openModal);
+            document.getElementById('info-close').addEventListener('click', closeModal);
+            document.getElementById('info-start').addEventListener('click', closeModal);
+            modal.addEventListener('click', function(e) { if (e.target === modal) closeModal(); });
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeModal(); });
+        })();
+    </script>
+</body>
+</html>
